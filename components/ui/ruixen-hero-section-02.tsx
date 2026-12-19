@@ -1,30 +1,20 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { Github } from "lucide-react";
 import DotPattern from "@/components/ui/dot-pattern";
 import { BGPattern } from "@/components/ui/bg-pattern";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { useMemo, useRef, useState, useEffect } from "react";
+import { useMemo, useState, useEffect } from "react";
 
 export default function HeroSection02() {
-  const containerRef = useRef<HTMLElement>(null);
   const [isClient, setIsClient] = useState(false);
   
   useEffect(() => {
     setIsClient(true);
   }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, -5]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.8, 0.6]);
 
   // Generate particle positions once to avoid hydration mismatch
   const particles = useMemo(() => 
@@ -38,9 +28,7 @@ export default function HeroSection02() {
   []);
 
   return (
-    <motion.section
-      ref={containerRef}
-      style={isClient ? { scale, rotate, opacity } : undefined}
+    <section
       className="relative w-full min-h-[100vh] flex flex-col items-center justify-center px-6 py-24 overflow-hidden bg-gradient-to-br from-background to-muted/30"
     >
       {/* Light mode pattern */}
@@ -169,6 +157,6 @@ export default function HeroSection02() {
         </motion.div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
