@@ -1,74 +1,8 @@
 import Image from "next/image";
 import { BGPattern } from "@/components/ui/bg-pattern";
+import type { Award, CvContent } from "@/lib/content/types";
 
-export default function Certificates() {
-  const achievements = [
-    {
-      title: "1st Place",
-      event: "GISTDA School Satellite Competition 2024",
-      description: "National championship in satellite systems development",
-      color: "gold",
-      image: "/certificates/school-satellite.png",
-    },
-    {
-      title: "1st Place",
-      event: "Digital Youth Network Thailand - HackThailand 2023",
-      description: "First place winner receiving 100,000 Baht grant for innovative digital solution",
-      color: "gold",
-      image: "/certificates/hackathailand2023.png",
-    },
-    {
-      title: "3rd Place",
-      event: "International Rocket Engineering Competition (IREC) 2025",
-      description: "International competition with CURSR-IV rocket team",
-      color: "bronze",
-      image: "/experience/irec-competition.JPG",
-    },
-    {
-      title: "Finalist",
-      event: "Pan-SEA AI Singapore Developer Challenge 2025",
-      description: "Regional AI development competition with Wild Guild project",
-      color: "blue",
-      image: "/certificates/pan-sea.png",
-    },
-    {
-      title: "100,000 THB Funding",
-      event: "TED Youth Startup Grant",
-      description: "Seed funding for OFFIX posture monitoring system",
-      color: "green",
-      image: "/certificates/tedfund.png",
-    },
-    {
-      title: "Chulalongkorn University Academic Honor",
-      event: "Academic Excellence Award",
-      description: "Recognition for outstanding academic performance",
-      color: "blue",
-      image: "/certificates/chula-academic-honor.png",
-    },
-    {
-      title: "Amateur Radio License",
-      event: "Licensed Radio Operator Certification",
-      description: "Professional amateur radio communication certification",
-      color: "purple",
-      image: "/certificates/amateur-radio.png",
-    },
-    {
-      title: "AWS Academy Cloud Foundations",
-      event: "Cloud Computing Certification",
-      description: "AWS cloud platform and services certification",
-      color: "orange",
-      image: "/certificates/aws-academy-cloud.png",
-    },
-  ];
-
-  const colorStyles = {
-    gold: "from-yellow-400 to-yellow-600",
-    bronze: "from-orange-400 to-orange-600",
-    blue: "from-blue-400 to-blue-600",
-    green: "from-green-400 to-green-600",
-    purple: "from-purple-400 to-purple-600",
-    orange: "from-orange-400 to-orange-600",
-  };
+export default function Certificates({ awards: achievements, cv }: { awards: Award[]; cv: CvContent }) {
 
   return (
     <section id="certificates" className="relative py-20 bg-zinc-50 dark:bg-zinc-900/50">
@@ -96,12 +30,12 @@ export default function Certificates() {
             >
               {/* Image Section */}
               <div className="relative aspect-[16/9] bg-zinc-100 dark:bg-zinc-900 overflow-hidden">
-                <Image
+                {achievement.image && <Image
                   src={achievement.image}
                   alt={achievement.title}
                   fill
                   className="object-contain p-4 group-hover:scale-105 transition-transform duration-300"
-                />
+                />}
                 {/* Badge Overlay */}
                 <div className="absolute top-4 right-4 px-3 py-1 bg-zinc-300 dark:bg-zinc-600 rounded-full shadow-lg">
                   <span className="text-xs font-bold text-zinc-800 dark:text-white">{achievement.title}</span>
@@ -122,10 +56,10 @@ export default function Certificates() {
         </div>
 
         {/* CV Download Section */}
-        <div className="mt-16 text-center">
+        {cv.url && <div className="mt-16 text-center">
           <a
-            href="/certificates/Taspol_CV.pdf"
-            download
+            href={cv.url}
+            download={cv.downloadName}
             className="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium shadow-lg hover:shadow-xl"
           >
             <svg
@@ -143,7 +77,7 @@ export default function Certificates() {
             </svg>
             Download CV / Resume
           </a>
-        </div>
+        </div>}
       </div>
     </section>
   );

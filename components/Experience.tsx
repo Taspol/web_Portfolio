@@ -1,32 +1,7 @@
 import { BGPattern } from "@/components/ui/bg-pattern";
+import type { Experience as ExperienceItem } from "@/lib/content/types";
 
-export default function Experience() {
-  const experiences = [
-    {
-      role: "Teaching Assistant - Embedded Systems",
-      company: "Chulalongkorn University",
-      period: "Sept – Dec 2025",
-      description:
-        "Guided students through hands-on lab sessions and provided technical mentorship for embedded systems final projects, helping them understand microcontroller programming and hardware design.",
-      skills: ["Embedded Systems", "STM32", "Teaching", "Technical Support"],
-    },
-    {
-      role: "Data Scientist Intern",
-      company: "Infinitas by Krungthai",
-      period: "May – Aug 2025",
-      description:
-        "Applied multi-arm bandit algorithms to automate marketing campaigns, built end-to-end proof-of-concept workflows, and developed data-driven solutions using Python and Docker.",
-      skills: ["Python", "Multi-arm Bandit", "Docker", "Machine Learning"],
-    },
-    {
-      role: "Roboticist",
-      company: "HiveGround",
-      period: "May – July 2024",
-      description:
-        "Implemented analytical inverse kinematics for a 6-DOF robotic arm and conducted comprehensive singularity and workspace analysis using RViz and Gazebo simulation environments.",
-      skills: ["ROS", "Inverse Kinematics", "Python", "RViz", "Gazebo"],
-    },
-  ];
+export default function Experience({ experiences }: { experiences: ExperienceItem[] }) {
 
   return (
     <section id="experience" className="relative py-20 bg-white dark:bg-zinc-900">

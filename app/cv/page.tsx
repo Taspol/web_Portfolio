@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { getContent } from "@/lib/content/store";
 
-export default function CVPage() {
+export const dynamic = "force-dynamic";
+
+export default async function CVPage() {
+  const { cv } = await getContent();
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
       {/* Header */}
@@ -27,8 +31,8 @@ export default function CVPage() {
               Back to Portfolio
             </Link>
             <a
-              href="/certificates/Taspol_CV.pdf"
-              download
+              href={cv.url}
+              download={cv.downloadName}
               className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium text-sm"
             >
               <svg
@@ -54,7 +58,7 @@ export default function CVPage() {
       <div className="h-[calc(100vh-80px)] px-4 sm:px-6 lg:px-8 py-8">
         <div className="max-w-5xl mx-auto h-full bg-white dark:bg-zinc-800 rounded-lg shadow-lg overflow-hidden">
           <iframe
-            src="/certificates/Taspol_CV.pdf"
+            src={cv.url}
             className="w-full h-full border-0"
             title="Taspol Sawasdee CV"
           />

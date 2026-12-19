@@ -1,6 +1,15 @@
 import { BGPattern } from "@/components/ui/bg-pattern";
+import type { AboutContent, EducationContent, Language } from "@/lib/content/types";
 
-export default function About() {
+export default function About({
+  about,
+  education,
+  languages,
+}: {
+  about: AboutContent;
+  education: EducationContent;
+  languages: Language[];
+}) {
   return (
     <section id="about" className="relative py-20 bg-zinc-50 dark:bg-zinc-900/50">
       <BGPattern 
@@ -24,20 +33,15 @@ export default function About() {
           <div className="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg border border-zinc-200 dark:border-zinc-700 p-8">
             <div className="flex flex-col items-center mb-6">
               <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">Taspol Sawasdee</h3>
-              <p className="text-blue-600 dark:text-blue-500 font-medium">Computer Engineering Student</p>
+              <p className="text-blue-600 dark:text-blue-500 font-medium">{about.headline}</p>
             </div>
 
             <div className="space-y-4 text-center">
-              <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                I'm a Computer Engineering student at Chulalongkorn University with expertise spanning
-                data science, robotics, embedded systems, and AI development. My passion lies in creating
-                intelligent systems that bridge hardware and software innovation.
-              </p>
-              <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Through roles as a Data Scientist at Infinitas by Krungthai, Roboticist at HiveGround,
-                and Teaching Assistant for Embedded Systems, I've developed practical expertise in
-                implementing AI solutions, robotic control systems, and embedded hardware design.
-              </p>
+              {about.paragraphs.map((para, i) => (
+                <p key={i} className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                  {para}
+                </p>
+              ))}
             </div>
           </div>
 
@@ -57,15 +61,15 @@ export default function About() {
               </div>
               <div className="space-y-2">
                 <p className="font-semibold text-zinc-900 dark:text-white">
-                  B.Eng. in Computer Engineering and Digital Technology
+                  {education.degree}
                 </p>
                 <p className="text-zinc-700 dark:text-zinc-300">
-                  Chulalongkorn University
+                  {education.school}
                 </p>
                 <div className="flex items-center justify-between pt-2">
-                  <span className="text-sm text-zinc-600 dark:text-zinc-400">Expected Graduate at 2026</span>
-                  <span className="px-3 py-1 bg-gray-100 dark:bg-gray-900/30 text-zinc-700 dark:text-zinc-400 rounded-full text-sm font-semibold">
-                    CGPA: 3.67
+                  <span className="text-sm text-zinc-600 dark:text-zinc-400">{education.note}</span>
+                  <span className="px-3 py-1 bg-gray-100 dark:bg-gray-900/30 text-zinc-700 dark:text-zinc-400 rounded-full text-sm font-semibold"> 
+                    {education.gpaLabel}: {education.gpa}
                   </span>
                 </div>
               </div>
@@ -82,31 +86,23 @@ export default function About() {
                 <h3 className="text-xl font-bold text-zinc-900 dark:text-white">Languages</h3>
               </div>
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-zinc-700 dark:text-zinc-300 font-medium">Thai</span>
-                  <span className="px-3 py-1 bg-zinc-100 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-full text-sm">
-                    Native
-                  </span>
-                </div>
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-zinc-700 dark:text-zinc-300 font-medium">English</span>
-                    <span className="px-3 py-1 bg-zinc-100 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-full text-sm">
-                      Working Proficiency
-                    </span>
+                {languages.map((lang, i) => (
+                  <div key={i}>
+                    <div className="flex items-center justify-between">
+                      <span className="text-zinc-700 dark:text-zinc-300 font-medium">{lang.name}</span>
+                      <span className="px-3 py-1 bg-zinc-100 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-full text-sm">
+                        {lang.level}
+                      </span>
+                    </div>
+                    {lang.testScore && (
+                      <div className="flex justify-end mt-1">
+                        <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded text-xs font-medium">
+                          {lang.testScore}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                  <div className="flex justify-end">
-                    <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded text-xs font-medium">
-                      TOEIC: 725
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-zinc-700 dark:text-zinc-300 font-medium">Chinese</span>
-                  <span className="px-3 py-1 bg-zinc-100 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded-full text-sm">
-                    HSK3
-                  </span>
-                </div>
+                ))}
               </div>
             </div>
           </div>

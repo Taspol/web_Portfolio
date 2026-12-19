@@ -171,3 +171,23 @@ If you encounter any issues:
    ```
 
 For more help, refer to [Next.js Documentation](https://nextjs.org/docs).
+
+## Content admin
+
+Projects, experience, grade, language test scores, awards, skills, the About text and the CV can be edited from a hidden admin page. You don't need to change code or redeploy.
+
+1. Set these in the server environment (see `.env.example`):
+   - `ADMIN_PATH`: the secret URL segment, e.g. `openssl rand -hex 16`
+   - `ADMIN_PASSWORD`: at least 12 characters
+   - `ADMIN_SESSION_SECRET`: e.g. `openssl rand -hex 32`
+2. Open `https://<your-site>/<ADMIN_PATH>` and log in.
+3. Make your edits and click **Save changes**. The live site updates immediately.
+
+If any of the three variables is missing, the admin page returns 404. `/admin` always returns 404.
+
+Edited content is stored in `data/` (override with `CONTENT_DIR`):
+- `content.json`: the current content (falls back to `lib/content/defaults.ts` until the first save)
+- `uploads/`: uploaded images and PDFs, served at `/files/...`
+- `backups/`: the last 30 versions of `content.json`
+
+`data/` is not in git. Keep it on a persistent volume and back it up.

@@ -1,62 +1,7 @@
 import { BGPattern } from "@/components/ui/bg-pattern";
+import type { Project } from "@/lib/content/types";
 
-export default function Projects() {
-  const projects = [
-    {
-      title: "CURSR-IV High Altitude Sounding Rocket",
-      description:
-        "3rd Place IREC 2025. Designed flight computer PCB with STM32 microcontroller and implemented airbrake control logic for precise altitude control in competition rocket.",
-      tech: ["STM32", "KiCad", "Embedded C", "Control Systems"],
-      github: "#",
-      demo: "/experience/irec-competition.JPG",
-      achievement: "3rd Place - IREC 2025",
-    },
-    {
-      title: "Wild Guild - AI Travel Planner",
-      description:
-        "Finalist Pan-SEA AI Challenge 2025. AI-powered travel planner integrating SEA-LION LLM with RAG system using Qdrant vector database for personalized itineraries.",
-      tech: ["Python", "LLM", "RAG", "Qdrant", "FastAPI"],
-      github: "#",
-      demo: "#",
-      achievement: "Finalist - Pan-SEA AI Developer Challenge",
-    },
-    {
-      title: "OFFIX - Posture Monitoring System",
-      description:
-        "100,000 THB TED Youth Startup. Pose estimation pipeline using BlazePose to monitor sitting posture and prevent office syndrome with real-time alerts.",
-      tech: ["Python", "BlazePose", "OpenCV", "Computer Vision"],
-      github: "#",
-      demo: "#",
-      achievement: "100K Baht Funding - TED Youth Startup",
-    },
-    {
-      title: "FloodNav - Rescue Navigation System",
-      description:
-        "Web application analyzing satellite and drone imagery to calculate safest routes for flood rescue teams using advanced pathfinding algorithms.",
-      tech: ["Python", "Computer Vision", "GIS", "React"],
-      github: "#",
-      demo: "#",
-      achievement: "Finalist"
-    },
-    {
-      title: "6-DOF Robotic Arm Control",
-      description:
-        "Implemented analytical inverse kinematics for robotic arm manipulation with singularity and workspace analysis visualized in RViz and Gazebo simulators.",
-      tech: ["ROS", "Python", "Inverse Kinematics", "RViz", "Gazebo"],
-      github: "#",
-      demo: "#",
-      achievement: "Internship Project - HiveGround Robotics",
-    },
-    {
-      title: "School Satellite Program",
-      description:
-        "1st Place GISTDA 2024. Developed satellite systems and ground station software for educational satellite competition, winning national championship.",
-      tech: ["Embedded Systems", "RF Communication", "Python"],
-      github: "#",
-      demo: "/certificates/school-satellite.png",
-      achievement: "1st Place - GISTDA School Satellite 2024",
-    },
-  ];
+export default function Projects({ projects }: { projects: Project[] }) {
 
   return (
     <section id="projects" className="relative py-20 bg-zinc-50 dark:bg-zinc-900/50">
@@ -101,6 +46,20 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
+              {(project.github || project.demo) && (
+                <div className="flex gap-4 text-sm font-medium">
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-zinc-700 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-500">
+                      Code →
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="text-zinc-700 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-500">
+                      Demo →
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>

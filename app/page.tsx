@@ -8,18 +8,23 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import AiChat from "@/components/AiChat";
+import { getContent } from "@/lib/content/store";
 
-export default function Home() {
+// Content is edited at runtime from the admin page, so read it per request.
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const content = await getContent();
   return (
     <>
       <Navigation />
       <main>
         <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Certificates />
+        <About about={content.about} education={content.education} languages={content.languages} />
+        <Experience experiences={content.experiences} />
+        <Projects projects={content.projects} />
+        <Skills skills={content.skills} />
+        <Certificates awards={content.awards} cv={content.cv} />
         <Contact />
       </main>
       <Footer />

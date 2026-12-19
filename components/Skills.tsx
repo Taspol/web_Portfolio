@@ -14,55 +14,26 @@ import {
   IconSchool,
   IconBulb,
 } from "@tabler/icons-react";
+import type { SkillCategory, SkillIcon } from "@/lib/content/types";
 
-export default function Skills() {
-  const skillCategories = [
-    {
-      title: "Programming Languages",
-      description: "Python, SQL, C/C++, Java, TypeScript, JavaScript",
-      icon: <IconCode className="w-8 h-8" />,
-    },
-    {
-      title: "AI & Machine Learning",
-      description: "PyTorch, TensorFlow, scikit-learn, OpenCV, MediaPipe, Hugging Face",
-      icon: <IconBrain className="w-8 h-8" />,
-    },
-    {
-      title: "Data Science",
-      description: "NumPy, Pandas, PySpark, Plotly, Matplotlib, Streamlit, Jupyter Notebooks, Google Sheet",
-      icon: <IconChartBar className="w-8 h-8" />,
-    },
-    {
-      title: "Developer Tools",
-      description: "VS Code, Git/GitHub, Docker, Next.js, Express.js, Generative AI, MiniConda, uv, pnpm",
-      icon: <IconSettings className="w-8 h-8" />,
-    },
-    {
-      title: "Cloud & Databases",
-      description: "Amazon Cloud, Google Cloud, Alibaba Cloud, MongoDB, PostgreSQL, Qdrant",
-      icon: <IconCloud className="w-8 h-8" />,
-    },
-    {
-      title: "Embedded Systems",
-      description: "STM32CubeIDE, PlatformIO, KiCad, ArduinoIDE, MQTT Broker, STM32, ESP32, Jetson Nano",
-      icon: <IconRobot className="w-8 h-8" />,
-    },
-    {
-      title: "Soft Skills",
-      description: "Eager to learn new things, Persistent and resilient, Responsible and reliable",
-      icon: <IconStar className="w-8 h-8" />,
-    },
-    {
-      title: "Coursework",
-      description: "Computer Programming, Computer Engineering Mathematics, Intro to Data Science, Embedded System, Software Engineering, AI/ML, Networks",
-      icon: <IconSchool className="w-8 h-8" />,
-    },
-    {
-      title: "Areas of Interest",
-      description: "Data Science, Data Engineer, Networks, IoT System, DevOps, Robotics",
-      icon: <IconBulb className="w-8 h-8" />,
-    },
-  ];
+const ICONS: Record<SkillIcon, React.ComponentType<{ className?: string }>> = {
+  code: IconCode,
+  brain: IconBrain,
+  chart: IconChartBar,
+  robot: IconRobot,
+  cloud: IconCloud,
+  settings: IconSettings,
+  database: IconDatabase,
+  star: IconStar,
+  school: IconSchool,
+  bulb: IconBulb,
+};
+
+export default function Skills({ skills }: { skills: SkillCategory[] }) {
+  const skillCategories = skills.map((s) => {
+    const Icon = ICONS[s.icon] ?? IconCode;
+    return { title: s.title, description: s.description, icon: <Icon className="w-8 h-8" /> };
+  });
 
   return (
     <section id="skills" className="relative py-20 bg-white dark:bg-zinc-900">
